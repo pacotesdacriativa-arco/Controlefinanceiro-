@@ -1,0 +1,533 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Controle Financeiro Brilhante</title>
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+
+body{
+font-family:Arial,sans-serif;
+background:
+radial-gradient(circle at top left,#fff,#ffd6ec,#ff9ed0),
+linear-gradient(180deg,#f3e8ff,#ffd6ec,#ff55a1);
+color:#6b1747;
+min-height:100vh;
+overflow-x:hidden;
+}
+
+body::before{
+content:"♡ ✦ ♡ ✦ ♡ ✦ ♡ ✦ ♡";
+position:fixed;
+inset:0;
+font-size:34px;
+line-height:95px;
+word-spacing:30px;
+opacity:.10;
+color:#ff1493;
+pointer-events:none;
+z-index:-1;
+}
+
+.container{
+max-width:540px;
+margin:auto;
+padding:22px;
+min-height:100vh;
+}
+
+.card{
+background:rgba(255,255,255,.90);
+border-radius:30px;
+padding:22px;
+margin-top:18px;
+box-shadow:0 14px 35px rgba(255,20,147,.24);
+border:1px solid rgba(255,255,255,.85);
+}
+
+.logo{
+font-size:55px;
+text-align:center;
+}
+
+h1,h2{
+text-align:center;
+color:#d6007f;
+margin-top:10px;
+}
+
+.sub{
+text-align:center;
+color:#8b3c75;
+font-weight:bold;
+margin-top:8px;
+}
+
+label{
+display:block;
+margin-top:14px;
+font-weight:bold;
+color:#7a2857;
+}
+
+input,select{
+width:100%;
+padding:15px;
+margin-top:7px;
+border-radius:18px;
+border:1px solid #e8a3d4;
+background:#fff7fb;
+color:#5b1745;
+font-size:15px;
+}
+
+button{
+border:none;
+cursor:pointer;
+font-weight:bold;
+}
+
+.btn{
+width:100%;
+padding:16px;
+margin-top:18px;
+border-radius:20px;
+background:linear-gradient(135deg,#ff1493,#dbb6ee,#ff85cc);
+color:white;
+font-size:16px;
+box-shadow:0 10px 25px rgba(255,20,147,.34);
+}
+
+.btn2{
+background:white;
+color:#d6007f;
+border:2px solid #ff9ed0;
+}
+
+.saldo{
+font-size:36px;
+font-weight:bold;
+text-align:center;
+color:#d6007f;
+margin-top:10px;
+}
+
+.graficoBox{
+display:flex;
+justify-content:center;
+align-items:center;
+margin:18px 0;
+}
+
+.donut{
+width:190px;
+height:190px;
+border-radius:50%;
+background:conic-gradient(#ff1493 0deg,#ff1493 180deg,#dbb6ee 180deg,#dbb6ee 360deg);
+display:flex;
+align-items:center;
+justify-content:center;
+position:relative;
+box-shadow:0 0 32px rgba(255,20,147,.35);
+border:8px solid white;
+}
+
+.donut::after{
+content:"";
+width:112px;
+height:112px;
+background:#fff7fb;
+border-radius:50%;
+position:absolute;
+}
+
+.donutTexto{
+position:absolute;
+z-index:2;
+text-align:center;
+font-weight:bold;
+color:#d6007f;
+font-size:14px;
+max-width:90px;
+}
+
+.legenda{
+margin-top:14px;
+}
+
+.legendaItem{
+display:flex;
+align-items:center;
+justify-content:space-between;
+gap:8px;
+background:#fff7fb;
+border:1px solid #ffc1df;
+padding:10px;
+border-radius:14px;
+margin-top:8px;
+font-size:13px;
+}
+
+.bolinha{
+width:14px;
+height:14px;
+border-radius:50%;
+display:inline-block;
+margin-right:6px;
+}
+
+.resumo{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:12px;
+margin-top:15px;
+}
+
+.boxResumo{
+background:#fff7fb;
+border-radius:20px;
+padding:14px;
+text-align:center;
+border:1px solid #e8a3d4;
+}
+
+.valor{
+font-size:21px;
+font-weight:bold;
+color:#d6007f;
+margin-top:5px;
+}
+
+.filtros{
+display:flex;
+gap:8px;
+margin-top:10px;
+}
+
+.filtros button{
+flex:1;
+padding:10px;
+border-radius:14px;
+background:white;
+color:#d6007f;
+border:1px solid #ff9ed0;
+}
+
+.linha{
+display:grid;
+grid-template-columns:1fr 90px 36px;
+gap:8px;
+align-items:center;
+background:#fff7fb;
+border:1px solid #e8a3d4;
+padding:12px 8px;
+border-radius:14px;
+margin-top:8px;
+}
+
+.nome{
+font-weight:bold;
+color:#5b1745;
+}
+
+.info{
+font-size:12px;
+color:#7a2857;
+margin-top:4px;
+line-height:1.4;
+}
+
+.entrada{
+color:#15803d;
+font-weight:bold;
+text-align:right;
+}
+
+.saida{
+color:#be123c;
+font-weight:bold;
+text-align:right;
+}
+
+.delete{
+background:#d6007f;
+color:white;
+border-radius:10px;
+padding:8px;
+}
+
+footer{
+text-align:center;
+font-size:12px;
+color:#7a2857;
+margin-top:22px;
+font-weight:bold;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<div class="logo">💖</div>
+<h1>Controle Financeiro Brilhante</h1>
+<p class="sub">Entradas, saídas e gráfico com o nome de cada gasto</p>
+
+<div class="card">
+<h2>Resumo</h2>
+
+<div class="saldo" id="saldo">R$0,00</div>
+
+<div class="graficoBox">
+<div class="donut" id="donut">
+<div class="donutTexto" id="donutTexto">Sem<br>dados</div>
+</div>
+</div>
+
+<div class="legenda" id="legenda"></div>
+
+<div class="resumo">
+<div class="boxResumo">
+<div>Entradas</div>
+<div class="valor" id="totalEntrada">R$0,00</div>
+</div>
+
+<div class="boxResumo">
+<div>Saídas</div>
+<div class="valor" id="totalSaida">R$0,00</div>
+</div>
+
+<div class="boxResumo">
+<div>Registros</div>
+<div class="valor" id="qtd">0</div>
+</div>
+
+<div class="boxResumo">
+<div>Maior saída</div>
+<div class="valor" id="maiorSaida">R$0,00</div>
+</div>
+</div>
+</div>
+
+<div class="card">
+<h2>Nova movimentação</h2>
+
+<label>Tipo</label>
+<select id="tipo">
+<option value="saida">Saída</option>
+<option value="entrada">Entrada</option>
+</select>
+
+<label>Nome da entrada ou saída</label>
+<input type="text" id="nomeMov" placeholder="Ex: mercado, pix cliente, farmácia...">
+
+<label>Valor</label>
+<input type="number" id="valor" placeholder="Ex: 25.90">
+
+<label>Dia</label>
+<input type="date" id="data">
+
+<label>O que comprou / recebeu?</label>
+<input type="text" id="produto" placeholder="Ex: arroz, esmalte, pagamento cliente...">
+
+<label>Onde comprou / recebeu?</label>
+<input type="text" id="local" placeholder="Ex: mercado, loja, Pix, cartão...">
+
+<button class="btn" onclick="adicionar()">Salvar movimentação</button>
+</div>
+
+<div class="card">
+<h2>Histórico</h2>
+
+<div class="filtros">
+<button onclick="filtro='tudo'; atualizar()">Tudo</button>
+<button onclick="filtro='entrada'; atualizar()">Entradas</button>
+<button onclick="filtro='saida'; atualizar()">Saídas</button>
+</div>
+
+<div id="lista"></div>
+</div>
+
+<footer>Controle Financeiro Brilhante 💖</footer>
+
+</div>
+
+<script>
+let movimentos = JSON.parse(localStorage.getItem("controleFinanceiroBrilhante")) || [];
+let filtro = "tudo";
+
+const cores = [
+"#ff1493",
+"#dbb6ee",
+"#ff85cc",
+"#c084fc",
+"#ff55a1",
+"#f0abfc",
+"#d946ef",
+"#f472b6",
+"#a855f7",
+"#fb7185"
+];
+
+function dinheiro(v){
+return Number(v).toLocaleString("pt-BR",{style:"currency",currency:"BRL"});
+}
+
+function salvar(){
+localStorage.setItem("controleFinanceiroBrilhante", JSON.stringify(movimentos));
+}
+
+function adicionar(){
+let tipo=document.getElementById("tipo").value;
+let nomeMov=document.getElementById("nomeMov").value;
+let valor=Number(document.getElementById("valor").value);
+let data=document.getElementById("data").value;
+let produto=document.getElementById("produto").value;
+let local=document.getElementById("local").value;
+
+if(!nomeMov || !valor || !data){
+alert("Preencha nome, valor e dia.");
+return;
+}
+
+movimentos.push({tipo,nomeMov,valor,data,produto,local});
+salvar();
+
+document.getElementById("nomeMov").value="";
+document.getElementById("valor").value="";
+document.getElementById("data").value="";
+document.getElementById("produto").value="";
+document.getElementById("local").value="";
+
+atualizar();
+}
+
+function excluir(index){
+if(confirm("Excluir esse registro?")){
+movimentos.splice(index,1);
+salvar();
+atualizar();
+}
+}
+
+function agruparPorNome(lista){
+let mapa={};
+
+lista.forEach(m=>{
+let chave=m.nomeMov || "Sem nome";
+mapa[chave]=(mapa[chave]||0)+m.valor;
+});
+
+return Object.keys(mapa).map(nome=>({
+nome,
+valor:mapa[nome]
+})).sort((a,b)=>b.valor-a.valor);
+}
+
+function atualizarResumo(){
+let entradas=movimentos.filter(m=>m.tipo==="entrada").reduce((s,m)=>s+m.valor,0);
+let saidas=movimentos.filter(m=>m.tipo==="saida").reduce((s,m)=>s+m.valor,0);
+let saldo=entradas-saidas;
+
+let maiorSaida=movimentos.filter(m=>m.tipo==="saida").reduce((max,m)=>m.valor>max?m.valor:max,0);
+
+document.getElementById("saldo").innerText=dinheiro(saldo);
+document.getElementById("totalEntrada").innerText=dinheiro(entradas);
+document.getElementById("totalSaida").innerText=dinheiro(saidas);
+document.getElementById("qtd").innerText=movimentos.length;
+document.getElementById("maiorSaida").innerText=dinheiro(maiorSaida);
+
+let base=movimentos.filter(m=>m.tipo==="saida");
+let grupos=agruparPorNome(base);
+let totalGrafico=grupos.reduce((s,g)=>s+g.valor,0);
+
+let donut=document.getElementById("donut");
+let texto=document.getElementById("donutTexto");
+let legenda=document.getElementById("legenda");
+
+if(totalGrafico===0){
+donut.style.background="conic-gradient(#ff1493 0deg,#ff1493 360deg)";
+texto.innerHTML="Sem<br>saídas";
+legenda.innerHTML="<p class='sub'>O gráfico mostra os nomes das saídas quando você cadastrar.</p>";
+return;
+}
+
+let grausAtual=0;
+let partes=[];
+
+grupos.forEach((g,i)=>{
+let graus=(g.valor/totalGrafico)*360;
+let cor=cores[i%cores.length];
+partes.push(`${cor} ${grausAtual}deg ${grausAtual+graus}deg`);
+grausAtual+=graus;
+});
+
+donut.style.background=`conic-gradient(${partes.join(",")})`;
+
+let maior=grupos[0];
+let perc=Math.round((maior.valor/totalGrafico)*100);
+texto.innerHTML=`${perc}%<br>${maior.nome}`;
+
+legenda.innerHTML="";
+grupos.slice(0,6).forEach((g,i)=>{
+legenda.innerHTML+=`
+<div class="legendaItem">
+<div>
+<span class="bolinha" style="background:${cores[i%cores.length]}"></span>
+<strong>${g.nome}</strong>
+</div>
+<div>${dinheiro(g.valor)}</div>
+</div>
+`;
+});
+}
+
+function atualizarLista(){
+let lista=document.getElementById("lista");
+lista.innerHTML="";
+
+let filtrados=movimentos
+.map((m,i)=>({...m,index:i}))
+.filter(m=>filtro==="tudo" || m.tipo===filtro)
+.reverse();
+
+if(filtrados.length===0){
+lista.innerHTML="<p class='sub'>Nada anotado ainda.</p>";
+return;
+}
+
+filtrados.forEach(m=>{
+lista.innerHTML+=`
+<div class="linha">
+<div>
+<div class="nome">${m.nomeMov}</div>
+<div class="info">
+Dia: ${m.data}<br>
+O que: ${m.produto || "-"}<br>
+Onde: ${m.local || "-"}
+</div>
+</div>
+
+<div class="${m.tipo==="entrada"?"entrada":"saida"}">
+${m.tipo==="entrada"?"+":"-"} ${dinheiro(m.valor)}
+</div>
+
+<button class="delete" onclick="excluir(${m.index})">x</button>
+</div>
+`;
+});
+}
+
+function atualizar(){
+atualizarResumo();
+atualizarLista();
+}
+
+atualizar();
+</script>
+
+</body>
+</html>
